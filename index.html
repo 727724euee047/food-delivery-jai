@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food Order</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fff4e6;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #89e899;
+    color: rgb(18, 17, 17);
+    padding: 20px;
+    text-align: center;
+  }
+  header h1 { margin: 0; }
+  .container { padding: 20px; max-width: 900px; margin: auto; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: rgb(204, 42, 42);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-5px); }
+  .card img { width: 100%; height: 140px; object-fit: cover; }
+  .card-body { padding: 12px; }
+  .card-body h3 { margin: 0 0 5px 0; }
+  .price { color: #ff6600; font-weight: bold; }
+  .card button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .card button:hover { background: #e65c00; }
+
+  .nav-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .nav-btn.orange { background: #ff6600; }
+
+  #cart-page, #checkout-page { display: none; }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .total-box {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #333;
+  }
+
+  form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+  form label { font-weight: bold; display: block; margin-top: 12px; }
+  form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  form button {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    background: #f6f5f4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  form button:hover { background: #d96410; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1> MEAT AND EAT</h1>
+  <p>Fresh And Delicious</p>
+</header>
+
+<div class="container">
+
+  <!-- MENU PAGE -->
+  <div id="menu-page">
+    <h2>Our Menu</h2>
+    <div class="grid">
+
+      <div class="card">
+        <img src="https://placehold.co/300x180/ff9933/fff?text=Burger">
+        <div class="card-body">
+          <h3>Cheese Burger</h3>
+          <p class="price">₹99</p>
+          <button onclick="addToCart('Cheese Burger', 99)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://placehold.co/300x180/cc3300/fff?text=Pasta">
+        <div class="card-body">
+          <h3>White Sauce Pasta</h3>
+          <p class="price">₹189</p>
+          <button onclick="addToCart('White Sauce Pasta', 189)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://placehold.co/300x180/993300/fff?text=Noodles">
+        <div class="card-body">
+          <h3>Veg Noodles</h3>
+          <p class="price">₹149</p>
+          <button onclick="addToCart('Veg Noodles', 149)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://placehold.co/300x180/669900/fff?text=Salad">
+        <div class="card-body">
+          <h3>Fresh Salad</h3>
+          <p class="price">₹99</p>
+          <button onclick="addToCart('Fresh Salad', 99)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://placehold.co/300x180/9966cc/fff?text=Wrap">
+        <div class="card-body">
+          <h3>Paneer Wrap</h3>
+          <p class="price">₹129</p>
+          <button onclick="addToCart('Paneer Wrap', 129)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://placehold.co/300x180/663300/fff?text=Coffee">
+        <div class="card-body">
+          <h3>Cold Coffee</h3>
+          <p class="price">₹89</p>
+          <button onclick="addToCart('Cold Coffee', 89)">Add to Cart</button>
+        </div>
+      </div>
+
+
+    </div>
+
+    <button class="nav-btn orange" onclick="showCart()">🛒 Go to Cart</button>
+  </div>
+
+  <!-- CART PAGE -->
+  <div id="cart-page">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="total-box">Total: ₹<span id="cart-total">0</span></div>
+    <button class="nav-btn" onclick="showMenu()">⬅ Back to Menu</button>
+    <button class="nav-btn orange" onclick="showCheckout()">Checkout ➡</button>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="checkout-page">
+    <h2>Checkout</h2>
+    <div class="total-box">Total Amount: ₹<span id="checkout-total">0</span></div>
+
+    <form onsubmit="placeOrder(); return false;">
+      <label>Name</label>
+      <input type="text" id="name" required>
+
+      <label>Address</label>
+      <input type="text" id="address" required>
+
+      <label>Mobile Number</label>
+      <input type="tel" id="mobile" required>
+
+      <button type="submit">Place Order</button>
+    </form>
+
+    <button class="nav-btn" onclick="showCart()">⬅ Back to Cart</button>
+  </div>
+
+</div>
+
+<script>
+  let cart = [];
+  let total = 0;
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    total += price;
+    alert(name + " added to cart");
+  }
+
+  function showMenu() {
+    document.getElementById('menu-page').style.display = 'block';
+    document.getElementById('cart-page').style.display = 'none';
+    document.getElementById('checkout-page').style.display = 'none';
+  }
+
+  function showCart() {
+    let html = "";
+    cart.forEach(item => {
+      html += `<div class="cart-item"><span>${item.name}</span><span>₹${item.price}</span></div>`;
+    });
+    if (cart.length === 0) html = "<p>Your cart is empty.</p>";
+
+    document.getElementById('cart-items').innerHTML = html;
+    document.getElementById('cart-total').innerText = total;
+
+    document.getElementById('menu-page').style.display = 'none';
+    document.getElementById('cart-page').style.display = 'block';
+    document.getElementById('checkout-page').style.display = 'none';
+  }
+
+  function showCheckout() {
+    document.getElementById('checkout-total').innerText = total;
+    document.getElementById('menu-page').style.display = 'none';
+    document.getElementById('cart-page').style.display = 'none';
+    document.getElementById('checkout-page').style.display = 'block';
+  }
+
+  function placeOrder() {
+    let name = document.getElementById('name').value;
+    let address = document.getElementById('address').value;
+    let mobile = document.getElementById('mobile').value;
+
+    alert("Order placed!\nName: " + name + "\nAddress: " + address + "\nMobile: " + mobile + "\nTotal: ₹" + total);
+
+    cart = [];
+    total = 0;
+    showMenu();
+  }
+</script>
+
+</body>
+</html>
